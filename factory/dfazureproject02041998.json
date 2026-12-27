@@ -1,0 +1,16 @@
+{
+	"name": "dfazureproject02041998",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "e035d851-4e31-4c2b-98e6-f1bce161ef7c",
+		"tenantId": "9abbbce1-0106-4499-b960-beeae1df0645"
+	}
+}
