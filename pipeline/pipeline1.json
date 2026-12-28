@@ -132,6 +132,8 @@
 			{
 				"name": "update last cdc",
 				"type": "Copy",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
@@ -195,7 +197,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "SELECT MAX( @{pipeline().parameters.cdc_column}) FROM @{activity('AzureSQLToAdls').output}",
+								"value": "SELECT MAX( @{pipeline().parameters.cdc_column}) AS MaxCDC FROM @{pipeline().parameters.schema}.@{pipeline().parameters.table}",
 								"type": "Expression"
 							}
 						}
