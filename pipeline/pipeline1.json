@@ -31,7 +31,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "SELECT * FROM @{pipeline().parameters.schema}.@{pipeline().parameters.table}\nWHERE @{pipeline().parameters.cdc_column} > '@{activity('Last_cdc').output.firstRow.cdc}'\n",
+							"value": "SELECT * FROM @{pipeline().parameters.schema}.@{pipeline().parameters.table}\nWHERE @{pipeline().parameters.cdc_column} >\n'@{if(empty(pipeline().parameters.from_dat),activity('Last_cdc').output.firstRow.cdc ,pipeline().parameters.from_dat )}'\n",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -145,6 +145,10 @@
 				],
 				"userProperties": [],
 				"typeProperties": {
+					"expression": {
+						"value": "@greater(activity('AzureSQLToAdls').output.dataRead,0)",
+						"type": "Expression"
+					},
 					"ifFalseActivities": [
 						{
 							"name": "Delete1",
@@ -296,6 +300,9 @@
 				"type": "string"
 			},
 			"cdc_column": {
+				"type": "string"
+			},
+			"from_dat": {
 				"type": "string"
 			}
 		},
