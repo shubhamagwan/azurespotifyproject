@@ -302,7 +302,7 @@
 			"cdc_column": {
 				"type": "string"
 			},
-			"from_date": {
+			"from_dat": {
 				"type": "string"
 			}
 		},
