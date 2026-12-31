@@ -31,7 +31,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "SELECT * FROM @{pipeline().parameters.schema}.@{pipeline().parameters.table}\nWHERE @{pipeline().parameters.cdc_column} >\n'@{if(empty(pipeline().parameters.from_dat),activity('Last_cdc').output.firstRow.cdc,pipeline().parameters.from_dat)}'\n",
+							"value": "SELECT * FROM @{pipeline().parameters.schema}.@{pipeline().parameters.table}\nWHERE @{pipeline().parameters.cdc_col} >\n'@{if(empty(pipeline().parameters.from_date),activity('Last_cdc').output.firstRow.cdc,pipeline().parameters.from_date)}'\n",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -242,7 +242,10 @@
 									"type": "DatasetReference",
 									"parameters": {
 										"container": "bronze",
-										"folder": "cdc",
+										"folder": {
+											"value": "@{pipeline().parameters.table}_cdc",
+											"type": "Expression"
+										},
 										"file": "empty.json"
 									}
 								}
@@ -253,7 +256,7 @@
 									"type": "DatasetReference",
 									"parameters": {
 										"container": "bronze",
-										"folder": "cdc",
+										"folder": "@{pipeline().parameters.table}_cdc",
 										"file": "cdc.json"
 									}
 								}
@@ -280,7 +283,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "SELECT MAX( @{pipeline().parameters.cdc_column}) AS MaxCDC FROM @{pipeline().parameters.schema}.@{pipeline().parameters.table}",
+											"value": "SELECT MAX( @{pipeline().parameters.cdc_col}) AS MaxCDC FROM @{pipeline().parameters.schema}.@{pipeline().parameters.table}",
 											"type": "Expression"
 										}
 									}
@@ -299,10 +302,10 @@
 			"table": {
 				"type": "string"
 			},
-			"cdc_column": {
+			"cdc_col": {
 				"type": "string"
 			},
-			"from_dat": {
+			"from_date": {
 				"type": "string"
 			}
 		},
