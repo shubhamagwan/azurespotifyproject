@@ -261,7 +261,7 @@
 												"parameters": {
 													"container": "bronze",
 													"folder": {
-														"value": "@{item().table}_cdc",
+														"value": "@pipeline().parameters.input_table",
 														"type": "Expression"
 													},
 													"file": "empty.json"
