@@ -9,7 +9,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "@pipeline().parameters.tables_data",
+						"value": "@pipeline().parameters.input_table",
 						"type": "Expression"
 					},
 					"isSequential": true,
@@ -184,10 +184,13 @@
 												"parameters": {
 													"container": "bronze",
 													"folder": {
-														"value": "@{pipeline().parameters.tables_data}_cdc",
+														"value": "@{item().tables_data}_cdc",
 														"type": "Expression"
 													},
-													"file": "@concat(pipeline().parameters.table,'_',variables('current'))"
+													"file": {
+														"value": "@concat(item().table,'_',variables('current'))",
+														"type": "Expression"
+													}
 												}
 											},
 											"enableLogging": false,
@@ -301,7 +304,7 @@
 												{
 													"type": "Query",
 													"text": {
-														"value": "SELECT MAX( @{pipeline().parameters.cdc_col}) AS MaxCDC FROM @{pipeline().parameters.schema}.@{pipeline().parameters.table}",
+														"value": "SELECT MAX( @{item().cdc_col}) AS MaxCDC FROM @{item().schema}.@{item().table}",
 														"type": "Expression"
 													}
 												}
