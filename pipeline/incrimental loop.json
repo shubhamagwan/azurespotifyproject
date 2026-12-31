@@ -184,7 +184,7 @@
 												"parameters": {
 													"container": "bronze",
 													"folder": {
-														"value": "@{item().input_table.table}_cdc",
+														"value": "@{item().table}_cdc",
 														"type": "Expression"
 													},
 													"file": {
@@ -316,6 +316,35 @@
 										}
 									}
 								]
+							}
+						},
+						{
+							"name": "Web1",
+							"type": "WebActivity",
+							"dependsOn": [
+								{
+									"activity": "If Condition1",
+									"dependencyConditions": [
+										"Succeeded",
+										"Failed"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"method": "POST",
+								"url": "https://prod-05.northcentralus.logic.azure.com:443/workflows/f7bd94f6006749cdb410cdf20926230f/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=krlmIGUYj0pz4PpLbREaiaN2Nk4MgJjGJrNm8qeibfI",
+								"body": {
+									"value": "{\n\"Pipelined_name\" : \"@{pipeline().Pipeline}\",\n\"pipeline_runId\" : \"@{pipeline().RunId}\"\n}",
+									"type": "Expression"
+								}
 							}
 						}
 					]
